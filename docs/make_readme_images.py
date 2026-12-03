@@ -22,7 +22,7 @@ from PIL import Image
 from tessellate import make_tessellation
 from tessellate.cli import main
 
-FOLDER = Path(__file__).parent / "source" / "_static" / "readme"
+FOLDER = Path(__file__).parent / "images"
 SECONDS_PER_FRAME = 2.5
 SHAPES = [3, 4, 6]  # triangles, squares, hexagons
 DPI = 100  # sharp in the README, but still small files

@@ -77,7 +77,7 @@ ignore = [
   "tests/test_unit/",
   "tests/test_integration/",
   "docs/",
-  "docs/source/",
+  "_config.yml",
 ]
 
 

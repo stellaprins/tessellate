@@ -1,11 +1,10 @@
 [![Tests](https://img.shields.io/github/actions/workflow/status/stellaprins/tessellate/test_and_deploy.yml?branch=main&label=tests)](https://github.com/stellaprins/tessellate/actions/workflows/test_and_deploy.yml)
-[![Docs](https://img.shields.io/github/actions/workflow/status/stellaprins/tessellate/docs_build_and_deploy.yml?branch=main&label=docs)](https://github.com/stellaprins/tessellate/actions/workflows/docs_build_and_deploy.yml)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)](https://github.com/stellaprins/tessellate/blob/main/pyproject.toml)
 [![Licence](https://img.shields.io/badge/licence-BSD--3--Clause-orange)](LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
 
-![A tessellation banner that changes every 2.5 seconds](docs/source/_static/readme/banner.gif)
+![A tessellation banner that changes every 2.5 seconds](docs/images/banner.gif)
 
 # tessellate
 
@@ -30,7 +29,6 @@ Each picture gets its own palette of 4 to 6 colours:
 
 Tiles that share a side always have different colours. The tiles are coloured one by one, each picking at random from the palette colours that its neighbours don't already use.
 
-> [!NOTE]
 > **Interesting to know**
 >
 > With four colours, hexagons can form regular patterns despite the random
@@ -59,7 +57,7 @@ uvx --from git+https://github.com/stellaprins/tessellate tessellate
 
 This saves `tessellation.png` in the current folder. Running it again replaces that file.
 
-<img src="docs/source/_static/readme/example-default.png" width="799" height="200" alt="A random tessellation banner">
+<img src="docs/images/example-default.png" width="799" height="200" alt="A random tessellation banner">
 
 To use `tessellate` without `uvx --from ...` every time, install it once:
 
@@ -75,9 +73,9 @@ Three hexagon tessellations, each with its own palette, saved as `hexagons-01.pn
 tessellate -h --count 3 --name hexagons
 ```
 
-<img src="docs/source/_static/readme/example-count-01.png" width="799" height="200" alt="The first hexagon banner">
-<img src="docs/source/_static/readme/example-count-02.png" width="799" height="200" alt="The second hexagon banner">
-<img src="docs/source/_static/readme/example-count-03.png" width="799" height="200" alt="The third hexagon banner">
+<img src="docs/images/example-count-01.png" width="799" height="200" alt="The first hexagon banner">
+<img src="docs/images/example-count-02.png" width="799" height="200" alt="The second hexagon banner">
+<img src="docs/images/example-count-03.png" width="799" height="200" alt="The third hexagon banner">
 
 A 12 by 4 inch banner of triangles, saved as `banners/header.png` (the `banners` folder is made if needed):
 
@@ -85,7 +83,7 @@ A 12 by 4 inch banner of triangles, saved as `banners/header.png` (the `banners`
 tessellate --sides triangles -d 12 4 --out banners -n header
 ```
 
-<img src="docs/source/_static/readme/example-triangles.png" width="596" height="200" alt="A banner of triangles">
+<img src="docs/images/example-triangles.png" width="596" height="200" alt="A banner of triangles">
 
 A 4 by 4 inch square of squares at 200 dots per inch (800 by 800 pixels), saved as `tessellation.png`:
 
@@ -93,7 +91,7 @@ A 4 by 4 inch square of squares at 200 dots per inch (800 by 800 pixels), saved 
 tessellate -s --width 4 --height 4 --dpi 200
 ```
 
-<img src="docs/source/_static/readme/example-squares.png" width="200" height="200" alt="A square of squares">
+<img src="docs/images/example-squares.png" width="200" height="200" alt="A square of squares">
 
 `-t`, `-s` and `-h` are short for `--sides triangles`, `--sides squares` and `--sides hexagons` (or `--sides 3`, `4` and `6`). To see all options, run:
 
@@ -116,8 +114,8 @@ make_tessellation(
 
 This saves `small-triangles.png` and `large-hexagons.png` in the current folder:
 
-<img src="docs/source/_static/readme/tile-size-1.png" width="598" height="200" alt="A banner of small triangles">
-<img src="docs/source/_static/readme/tile-size-2.png" width="616" height="200" alt="A banner of large hexagons">
+<img src="docs/images/tile-size-1.png" width="598" height="200" alt="A banner of small triangles">
+<img src="docs/images/tile-size-2.png" width="616" height="200" alt="A banner of large hexagons">
 
 The `width` and `height` are in inches. For `sides`, use 3 for triangles, 4 for squares or 6 for hexagons, or leave it out for a random shape. The `tile_area` sets the size of one tile in square inches (default 0.28).
 
@@ -140,11 +138,11 @@ make_tessellation(
 
 Default (12.31 inches wide):
 
-<img src="docs/source/_static/readme/tile-size-2.png" width="616" height="200" alt="Large hexagons, with the width nudged to fit the tiles">
+<img src="docs/images/tile-size-2.png" width="616" height="200" alt="Large hexagons, with the width nudged to fit the tiles">
 
 With `exact_width=True` (exactly 12 inches wide):
 
-<img src="docs/source/_static/readme/exact-width.png" width="600" height="200" alt="The same large hexagons, cut at exactly 12 inches">
+<img src="docs/images/exact-width.png" width="600" height="200" alt="The same large hexagons, cut at exactly 12 inches">
 
 On the command line, use `--exact-width`:
 
