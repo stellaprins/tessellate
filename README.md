@@ -9,7 +9,7 @@
 
 # tessellate
 
-Make random tessellation banners and pictures with regular polygons: triangles, squares or hexagons. 
+Make random tessellation banners and pictures with regular polygons: triangles, squares or hexagons.
 
 Each picture gets its own random palette, and tiles that share a side never have the same colour.
 
@@ -106,8 +106,12 @@ tessellate --help
 ```python
 from tessellate import make_tessellation
 
-make_tessellation("small-triangles.png", width=12, height=4, sides=3, tile_area=0.08)
-make_tessellation("large-hexagons.png", width=12, height=4, sides=6, tile_area=1.6)
+make_tessellation(
+    "small-triangles.png", width=12, height=4, sides=3, tile_area=0.08
+)
+make_tessellation(
+    "large-hexagons.png", width=12, height=4, sides=6, tile_area=1.6
+)
 ```
 
 This saves `small-triangles.png` and `large-hexagons.png` in the current folder:
@@ -124,7 +128,14 @@ The two pictures above are not quite the same width, although both ask for 12 in
 To keep the exact width, add `exact_width=True`. The tiles stay the same, and the edges are cut through them instead, the same way on both sides:
 
 ```python
-make_tessellation("large-hexagons.png", width=12, height=4, sides=6, tile_area=1.6, exact_width=True)
+make_tessellation(
+    "large-hexagons.png",
+    width=12,
+    height=4,
+    sides=6,
+    tile_area=1.6,
+    exact_width=True,
+)
 ```
 
 Default (12.31 inches wide):
@@ -146,3 +157,7 @@ All pictures in this README are made by [`docs/make_readme_images.py`](docs/make
 ## Licence
 
 BSD 3-Clause. See [LICENSE](LICENSE).
+
+## Acknowledgements
+
+This package was set up with the [cookiecutter-python-package](https://github.com/neuroinformatics-unit/python-cookiecutter) template from the [Neuroinformatics Unit](https://neuroinformatics.dev/).

@@ -28,8 +28,6 @@ repos:
       rev: v1.13.0
       hooks:
           - id: mypy
-            additional_dependencies:
-                - types-setuptools
     - repo: https://github.com/mgedmin/check-manifest
       rev: "0.50"
       hooks:
