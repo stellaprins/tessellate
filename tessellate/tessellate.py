@@ -2,16 +2,15 @@
 
 import random
 
-import matplotlib
+# Figure draws straight to a file, without pyplot or a window
+from matplotlib.figure import Figure
+from matplotlib.patches import RegularPolygon
 
-matplotlib.use("Agg")  # draw to files only, no window
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import RegularPolygon  # noqa: E402
-
-from .palette import random_palette  # noqa: E402
-from .tiling import colour_tiles, fit_to_banner, tile_positions  # noqa: E402
+from .palette import rainbow_palette, random_palette
+from .tiling import colour_tiles, fit_to_banner, tile_positions
 
 SHAPE_NAMES = {3: "triangles", 4: "squares", 6: "hexagons"}
+RAINBOW_STYLES = ["bright", "soft"]
 
 
 def make_tessellation(
@@ -22,6 +21,7 @@ def make_tessellation(
     dpi=150,
     sides=None,
     exact_width=False,
+    rainbow=None,
 ):
     """Create a tessellation and save it as a PNG image.
 
@@ -35,9 +35,19 @@ def make_tessellation(
     Set this to True to preserve the exact width, for example when
     creating a square image. The left and right edges will then
     mirror each other.
+    rainbow: use the six rainbow pride flag colours instead of a random
+    palette: "bright" (or True) for bright colours, or "soft" for
+    lighter, softer colours.
 
     Returns the name of the chosen shape.
     """
+    if rainbow is True:
+        rainbow = "bright"
+    if rainbow and rainbow not in RAINBOW_STYLES:
+        raise ValueError(
+            f"rainbow must be one of {', '.join(RAINBOW_STYLES)}, "
+            f"not {rainbow!r}"
+        )
     sides = sides or random.choice([3, 4, 6])
     radius, fitted_width, column = fit_to_banner(
         sides, width, height, tile_area
@@ -45,7 +55,10 @@ def make_tessellation(
     positions = tile_positions(sides, radius, fitted_width, height)
     # Note: hexagons with only four colours can lock into regular
     # patterns (see the blog post).
-    palette = random_palette()
+    if rainbow:
+        palette = rainbow_palette(soft=rainbow == "soft")
+    else:
+        palette = random_palette()
     tiles = colour_tiles(sides, radius, positions, palette)
 
     if exact_width:
@@ -56,7 +69,8 @@ def make_tessellation(
     else:
         width, left = fitted_width, 0
 
-    fig, ax = plt.subplots(figsize=(width, height))
+    fig = Figure(figsize=(width, height))
+    ax = fig.add_subplot()
     for x, y, rotation, colour in tiles:
         ax.add_patch(
             RegularPolygon(
@@ -70,7 +84,6 @@ def make_tessellation(
         )
     ax.set(xlim=(left, left + width), ylim=(0, height), aspect="equal")
     ax.axis("off")
-    plt.subplots_adjust(0, 0, 1, 1)  # no white border
-    plt.savefig(path, dpi=dpi)
-    plt.close(fig)
+    fig.subplots_adjust(0, 0, 1, 1)  # no white border
+    fig.savefig(path, dpi=dpi)
     return SHAPE_NAMES[sides]

@@ -3,8 +3,9 @@
 - banner.gif: a wide banner that shows a new tessellation every 2.5
   seconds, cycling through all three shapes
 - example-*.png: the output of each command line example
-- tile-size-*.png: the output of the Python example
-- exact-width.png: the large hexagons again, with exact_width=True
+- tile-size-*.png: the output of the --tile-area examples
+- example-rainbow.png and example-rainbow-soft.png: the --rainbow and
+  --rainbow soft examples
 
 Run from the repository root:
 
@@ -39,8 +40,20 @@ CLI_EXAMPLES = [
     ),
 ]
 
-# Python examples: (file name, sides, tile_area in square inches)
-PYTHON_EXAMPLES = [("tile-size-1", 3, 0.08), ("tile-size-2", 6, 1.6)]
+# Tile size examples: (file name, options as typed in the README)
+TILE_SIZE_EXAMPLES = [
+    ("tile-size-1", ["-t", "-d", "12", "4", "--tile-area", "0.08"]),
+    ("tile-size-2", ["-h", "-d", "12", "4", "--tile-area", "1.6"]),
+]
+
+
+def run_cli(options, name, dpi=DPI):
+    """Run the command line with options, saving name.png in FOLDER."""
+    # Use dpi, unless the example sets its own
+    if "--dpi" not in options:
+        options = [*options, "--dpi", str(dpi)]
+    with contextlib.redirect_stdout(io.StringIO()):  # quiet
+        main([*options, "--out", str(FOLDER), "--name", name])
 
 
 def make_gif(path, shapes, **options):
@@ -74,33 +87,18 @@ if __name__ == "__main__":
     make_gif(FOLDER / "banner.gif", SHAPES * 3, height=3, dpi=50)
 
     for name, options in CLI_EXAMPLES:
-        # Use DPI, unless the example sets its own
-        dpi = [] if "--dpi" in options else ["--dpi", str(DPI)]
-        argv = [*options, *dpi, "--out", str(FOLDER), "--name", name]
-        with contextlib.redirect_stdout(io.StringIO()):  # quiet
-            main(argv)
+        run_cli(options, name)
 
-    for name, sides, tile_area in PYTHON_EXAMPLES:
-        before_last = random.getstate()
-        make_tessellation(
-            FOLDER / f"{name}.png",
-            width=12,
-            height=4,
-            sides=sides,
-            tile_area=tile_area,
-            dpi=DPI,
-        )
+    for name, options in TILE_SIZE_EXAMPLES:
+        run_cli(options, name)
 
-    # The exact_width example: the last Python example again, with the
-    # same random choices, so only the cut at the edges differs
-    random.setstate(before_last)
-    make_tessellation(
-        FOLDER / "exact-width.png",
-        width=12,
-        height=4,
-        sides=6,
-        tile_area=1.6,
-        exact_width=True,
-        dpi=DPI,
-    )
+    # Made last, so the pictures above stay the same. Both use the same
+    # random choices, so only the colours differ.
+    before_rainbow = random.getstate()
+    for name, style in [
+        ("example-rainbow", []),
+        ("example-rainbow-soft", ["soft"]),
+    ]:
+        random.setstate(before_rainbow)
+        run_cli(["-h", "--rainbow", *style], name)
     print(f"Saved the README pictures in {FOLDER}")

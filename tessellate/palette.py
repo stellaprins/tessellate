@@ -42,3 +42,37 @@ def random_palette(min_colours=4):
         saturation = random.uniform(0.5, 1)
         palette.append(colorsys.hls_to_rgb(hue, lightness, saturation))
     return palette
+
+
+# Brighter versions of the six rainbow pride flag colours: red,
+# orange, yellow, green, blue and purple.
+RAINBOW = [
+    "#FF1A1A",  # red
+    "#FF8C1A",  # orange
+    "#FFE01A",  # yellow
+    "#1AD94A",  # green
+    "#1A75FF",  # blue
+    "#B10DC9",  # purple
+]
+
+# The same six colours, lighter and softer
+RAINBOW_SOFT = [
+    "#FF5A5F",  # red
+    "#FFA62B",  # orange
+    "#FFE66D",  # yellow
+    "#4CD97B",  # green
+    "#4DA6FF",  # blue
+    "#B47CFF",  # purple
+]
+
+
+def rainbow_palette(soft=False):
+    """Return the six rainbow colours as (r, g, b) tuples from 0 to 1.
+
+    Set soft to True for lighter, softer colours.
+    """
+    codes = RAINBOW_SOFT if soft else RAINBOW
+    return [
+        tuple(int(code[i : i + 2], 16) / 255 for i in (1, 3, 5))
+        for code in codes
+    ]

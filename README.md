@@ -25,6 +25,8 @@ Each picture gets its own palette of 4 to 6 colours:
 - **Lightness:** evenly spaced between 0.15 and 0.95, where 0 is black and 1 is white.
 - **Saturation:** random between 0.5 and 1, where 0 is grey and 1 is full colour.
 
+**🏳️‍🌈 Rainbow palette:** instead of a random palette, there is the option to use a rainbow palette.
+
 ### Neighbours
 
 Tiles that share a side always have different colours. The tiles are coloured one by one, each picking at random from the palette colours that its neighbours don't already use.
@@ -51,6 +53,8 @@ By default the tiles are scaled to cover roughly the same area, so triangles, sq
 
 You only need [uv](https://docs.astral.sh/uv/). It installs Python and everything else for you.
 
+Run the commands below in a terminal (Terminal on macOS and Linux, PowerShell on Windows).
+
 ```bash
 uvx --from git+https://github.com/stellaprins/tessellate tessellate
 ```
@@ -67,15 +71,9 @@ uv tool install git+https://github.com/stellaprins/tessellate
 
 ### Examples
 
-Three hexagon tessellations, each with its own palette, saved as `hexagons-01.png`, `hexagons-02.png` and `hexagons-03.png`:
+These examples assume `tessellate` is installed as above.
 
-```bash
-tessellate -h --count 3 --name hexagons
-```
-
-<img src="docs/images/example-count-01.png" width="799" height="200" alt="The first hexagon banner">
-<img src="docs/images/example-count-02.png" width="799" height="200" alt="The second hexagon banner">
-<img src="docs/images/example-count-03.png" width="799" height="200" alt="The third hexagon banner">
+#### Shape, size and file name
 
 A 12 by 4 inch banner of triangles, saved as `banners/header.png` (the `banners` folder is made if needed):
 
@@ -85,7 +83,9 @@ tessellate --sides triangles -d 12 4 --out banners -n header
 
 <img src="docs/images/example-triangles.png" width="596" height="200" alt="A banner of triangles">
 
-A 4 by 4 inch square of squares at 200 dots per inch (800 by 800 pixels), saved as `tessellation.png`:
+#### Resolution
+
+A 4 by 4 inch square of squares at 200 dots per inch (800 by 800 pixels):
 
 ```bash
 tessellate -s --width 4 --height 4 --dpi 200
@@ -93,7 +93,64 @@ tessellate -s --width 4 --height 4 --dpi 200
 
 <img src="docs/images/example-squares.png" width="200" height="200" alt="A square of squares">
 
-`-t`, `-s` and `-h` are short for `--sides triangles`, `--sides squares` and `--sides hexagons` (or `--sides 3`, `4` and `6`). To see all options, run:
+#### Tile size
+
+`--tile-area` sets the size of one tile in square inches (default 0.28). Small triangles and large hexagons, both 12 by 4 inches:
+
+```bash
+tessellate -t -d 12 4 --tile-area 0.08
+tessellate -h -d 12 4 --tile-area 1.6
+```
+
+<p><img src="docs/images/tile-size-1.png" width="598" height="200" alt="A banner of small triangles"></p>
+
+<p><img src="docs/images/tile-size-2.png" width="616" height="200" alt="A banner of large hexagons"></p>
+
+#### Exact width
+
+The two pictures above are not quite the same width, although both ask for 12 inches. By default the width is nudged so the left and right edges fall on whole or half tiles. Small triangles only need a tiny nudge (11.96 inches), but large hexagons need a bigger one (12.31 inches).
+
+To keep the exact width, add `--exact-width`. The tiles stay the same, and the edges are cut through them instead, the same way on both sides:
+
+```bash
+tessellate -h -d 12 4 --tile-area 1.6 --exact-width
+```
+
+#### Rainbow colours
+
+A hexagon banner in rainbow colours:
+
+```bash
+tessellate -h --rainbow
+```
+
+<img src="docs/images/example-rainbow.png" width="799" height="200" alt="A banner of hexagons in rainbow colours">
+
+And in soft rainbow colours:
+
+```bash
+tessellate -h --rainbow soft
+```
+
+<img src="docs/images/example-rainbow-soft.png" width="799" height="200" alt="A banner of hexagons in soft rainbow colours">
+
+#### Several pictures at once
+
+Three hexagon banners, each with its own palette, saved as `hexagons-01.png`, `hexagons-02.png` and `hexagons-03.png`:
+
+```bash
+tessellate -h --count 3 --name hexagons
+```
+
+<p><img src="docs/images/example-count-01.png" width="799" height="200" alt="The first hexagon banner"></p>
+
+<p><img src="docs/images/example-count-02.png" width="799" height="200" alt="The second hexagon banner"></p>
+
+<p><img src="docs/images/example-count-03.png" width="799" height="200" alt="The third hexagon banner"></p>
+
+#### All options
+
+To see every option, run:
 
 ```bash
 tessellate --help
@@ -101,31 +158,11 @@ tessellate --help
 
 ## Use it in Python
 
+The `tessellate` command calls `make_tessellation()`, which you can also use in your own Python code. It takes the same options, with underscores instead of dashes:
+
 ```python
 from tessellate import make_tessellation
 
-make_tessellation(
-    "small-triangles.png", width=12, height=4, sides=3, tile_area=0.08
-)
-make_tessellation(
-    "large-hexagons.png", width=12, height=4, sides=6, tile_area=1.6
-)
-```
-
-This saves `small-triangles.png` and `large-hexagons.png` in the current folder:
-
-<img src="docs/images/tile-size-1.png" width="598" height="200" alt="A banner of small triangles">
-<img src="docs/images/tile-size-2.png" width="616" height="200" alt="A banner of large hexagons">
-
-The `width` and `height` are in inches. For `sides`, use 3 for triangles, 4 for squares or 6 for hexagons, or leave it out for a random shape. The `tile_area` sets the size of one tile in square inches (default 0.28).
-
-### Exact width
-
-The two pictures above are not quite the same width, although both ask for 12 inches. By default the width is nudged so the left and right edges fall on whole or half tiles. Small triangles only need a tiny nudge (11.96 inches), but large hexagons need a bigger one (12.31 inches).
-
-To keep the exact width, add `exact_width=True`. The tiles stay the same, and the edges are cut through them instead, the same way on both sides:
-
-```python
 make_tessellation(
     "large-hexagons.png",
     width=12,
@@ -133,28 +170,17 @@ make_tessellation(
     sides=6,
     tile_area=1.6,
     exact_width=True,
+    rainbow="soft",
 )
 ```
 
-Default (12.31 inches wide):
-
-<img src="docs/images/tile-size-2.png" width="616" height="200" alt="Large hexagons, with the width nudged to fit the tiles">
-
-With `exact_width=True` (exactly 12 inches wide):
-
-<img src="docs/images/exact-width.png" width="600" height="200" alt="The same large hexagons, cut at exactly 12 inches">
-
-On the command line, use `--exact-width`:
-
-```bash
-tessellate -h -d 12 4 --exact-width
-```
+For `sides`, use 3, 4 or 6, or leave it out for a random shape. For `rainbow`, use `True` or `"soft"`.
 
 All pictures in this README are made by [`docs/make_readme_images.py`](docs/make_readme_images.py).
 
 ## Licence
 
-BSD 3-Clause. See [LICENSE](LICENSE).
+⚖️ [BSD 3-Clause](./LICENSE)
 
 ## Acknowledgements
 

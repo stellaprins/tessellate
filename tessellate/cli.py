@@ -6,12 +6,15 @@ Examples:
     tessellate -h                      a banner with hexagons
     tessellate --sides 3               a banner with triangles
     tessellate -s -d 4 4               a 4 by 4 inch picture with squares
+    tessellate -h --tile-area 1.6      a banner with large hexagons
+    tessellate --rainbow               a banner in rainbow colours
+    tessellate --rainbow soft          a banner in soft rainbow colours
 """
 
 import argparse
 from pathlib import Path
 
-from .tessellate import make_tessellation
+from .tessellate import RAINBOW_STYLES, make_tessellation
 
 SHAPES = {"triangles": 3, "squares": 4, "hexagons": 6}
 
@@ -75,10 +78,25 @@ def main(argv=None):
         "--height", type=float, default=6, help="height in inches"
     )
     parser.add_argument(
+        "--tile-area",
+        type=float,
+        default=0.28,
+        help="area of one tile in square inches (default: 0.28)",
+    )
+    parser.add_argument(
         "--exact-width",
         action="store_true",
         help="keep the exact width and cut through the tiles at the edges "
         "(default: nudge the width so the edges fall between tiles)",
+    )
+    parser.add_argument(
+        "-r",
+        "--rainbow",
+        nargs="?",
+        const="bright",
+        choices=RAINBOW_STYLES,
+        metavar="STYLE",
+        help="use rainbow pride flag colours: bright (the default) or soft",
     )
     parser.add_argument("--dpi", type=int, default=150, help="dots per inch")
     parser.add_argument(
@@ -103,7 +121,9 @@ def main(argv=None):
             height=height,
             dpi=args.dpi,
             sides=sides,
+            tile_area=args.tile_area,
             exact_width=args.exact_width,
+            rainbow=args.rainbow,
         )
         print(f"{shape}: {path.resolve()}")
 
