@@ -185,3 +185,5 @@ All pictures in this README are made by [`docs/make_readme_images.py`](docs/make
 ## Acknowledgements
 
 This package was set up with the [cookiecutter-python-package](https://github.com/neuroinformatics-unit/python-cookiecutter) template from the [Neuroinformatics Unit](https://neuroinformatics.dev/).
+
+The code in this package was written by Claude (Anthropic).
